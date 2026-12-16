@@ -1,0 +1,158 @@
+[
+ {
+  "file": "results/runs/pilot_patch_s0_cpu/summary.json",
+  "sha256": "0b601aee129c998d29be4984e6e751201accdd1caed73a1a3684732af447d84d",
+  "source": "/Users/sherif/.cache/tsfm/runs/pilot_patch_s0_cpu/summary.json",
+  "run": "pilot_patch_s0_cpu",
+  "run_git_sha": "e00dbfb5be66756a5a2fada231d394eb7b38b2cf",
+  "synced_utc": "2026-10-14T23:09:37+00:00"
+ },
+ {
+  "file": "results/runs/pilot_patch_s0_cpu/metrics.jsonl",
+  "sha256": "a1f0e96baee87c3346b5bf9442bedf4137a6faf6ab1864abdb980e3f2c2d30a4",
+  "source": "/Users/sherif/.cache/tsfm/runs/pilot_patch_s0_cpu/metrics.jsonl",
+  "run": "pilot_patch_s0_cpu",
+  "run_git_sha": "e00dbfb5be66756a5a2fada231d394eb7b38b2cf",
+  "synced_utc": "2026-10-14T23:09:37+00:00"
+ },
+ {
+  "file": "results/runs/pilot_patch_s0_cpu/config.yaml",
+  "sha256": "337ab676dae1972d34a1c44a70c5ac9aa5c300227d8d39d9c2762cd77faa2656",
+  "source": "/Users/sherif/.cache/tsfm/runs/pilot_patch_s0_cpu/config.yaml",
+  "run": "pilot_patch_s0_cpu",
+  "run_git_sha": "e00dbfb5be66756a5a2fada231d394eb7b38b2cf",
+  "synced_utc": "2026-10-14T23:09:37+00:00"
+ },
+ {
+  "file": "results/bench/Tesla_T4.json",
+  "sha256": "dc37b89f2f60a7ac6d183bfc8a1beb34a75969afee954c7cd0eb5df0ccf9b250",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:18:39+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s0/all_results.csv",
+  "sha256": "a6594a35b8253653ed1fd046324d740478861c00d00b6d8b33c5e56510bcc31e",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:41:01+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s0/config.json",
+  "sha256": "827e1d007a03ed616d0b2a80abbacbcba98a4f44f0c135b5ef38f51ebb324720",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:41:01+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s0/run.json",
+  "sha256": "5949c8723ee577c5c8f22149b1a223dc157d9d1e6f964f7cae7d2e4955194538",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:41:01+00:00"
+ },
+ {
+  "file": "results/runs/patch_s0/config.yaml",
+  "sha256": "845c042038eff4b6464e0e7d621a399bb59f83f3817c6fa0b3336f87a653ace2",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:41:01+00:00"
+ },
+ {
+  "file": "results/runs/patch_s0/metrics.jsonl",
+  "sha256": "99a221fde7a823145e032d8b4c0695aa1be5cdbcbd9329acdcada2b67d416fb8",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:41:01+00:00"
+ },
+ {
+  "file": "results/runs/patch_s0/summary.json",
+  "sha256": "d246f78c2e0efc37ad82917cb4cb27cc89e8aac6080bcf3fe48c594d0bc5f7e9",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T00:41:01+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s1/all_results.csv",
+  "sha256": "f8a86321f40c32df1d4d0b29fdcdd8cacea3806cd30609607d462711b5de406b",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T01:01:49+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s1/config.json",
+  "sha256": "4b6e006f8822e5ae92bdb443535c3c1f86925a1a2f0c403a72f3a319276cab84",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T01:01:49+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s1/run.json",
+  "sha256": "0af3ca93acaa286a852219d7572c2fd68031f72a50cd5cdd74f63068bfb437a2",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T01:01:49+00:00"
+ },
+ {
+  "file": "results/runs/patch_s1/config.yaml",
+  "sha256": "fab1697fe0f2232fd0274b5be3ad9923f51dbe34e1ce6c450df9349c6b1f893f",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T01:01:49+00:00"
+ },
+ {
+  "file": "results/runs/patch_s1/summary.json",
+  "sha256": "7808d549aa5e675621bf94fd1a53292a232cbdff6f7b493b12ea29224b95e459",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T01:01:49+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s2/all_results.csv",
+  "sha256": "1e444867376ce85e5fab500b775d5066635438e773d54c49b823907e019463a7",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T02:34:59+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s2/config.json",
+  "sha256": "5327beee79b15b528a58a0c442d9ba566798e609aba43f6256961357b2dd3846",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T02:34:59+00:00"
+ },
+ {
+  "file": "results/eval/val/patch_s2/run.json",
+  "sha256": "ca80c5d52dae5e31134af4bdbd7be6c3411f8fac26a5e71019064b15ce417e1d",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T02:34:59+00:00"
+ },
+ {
+  "file": "results/runs/patch_s2/config.yaml",
+  "sha256": "182c5f5e375da685c6b0ca3a56aedb534e22cbf37769e8a436d1a4f59843ba54",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T02:34:59+00:00"
+ },
+ {
+  "file": "results/runs/patch_s2/summary.json",
+  "sha256": "6e5e7abbf020d019a6c7a9d7bd35db90a83687c161aafda0c00dafe6c8bddec0",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-15T02:34:59+00:00"
+ },
+ {
+  "file": "results/eval/test/patch_s2/all_results.csv",
+  "sha256": "a839734ddadb57967d4bff29db9f4ee45d77038a8b791f382130e5eb97b4e356",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-24T02:32:46+00:00"
+ },
+ {
+  "file": "results/eval/test/patch_s2/run.json",
+  "sha256": "b4a3d88289cbef18912468b75b0618d3246c401fc88e409fc12626aaf784115b",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-24T02:32:46+00:00"
+ },
+ {
+  "file": "results/eval/test/patch_s2/config.json",
+  "sha256": "5327beee79b15b528a58a0c442d9ba566798e609aba43f6256961357b2dd3846",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-24T02:32:46+00:00"
+ },
+ {
+  "file": "results/analysis/test_summary.json",
+  "sha256": "caa7f421c087f5aa803aca05725b9240819a26e68ce6f0e3ec3a0e5c914de0f1",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-24T02:32:46+00:00"
+ },
+ {
+  "file": "results/analysis/headline.json",
+  "sha256": "1f49edb176109be823c634aa9a324b4b80e2570604b86e9bcc49678e4168f247",
+  "source": "colab notebook output",
+  "synced_utc": "2026-10-24T02:32:46+00:00"
+ }
+]
