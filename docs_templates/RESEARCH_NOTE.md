@@ -10,6 +10,10 @@ we have checked for overlap with the benchmark, forecast unseen series zero-shot
 than classical per-series baselines on GIFT-Eval? How does accuracy change with model
 size and compute, and with the choice of tokenizer?
 
+A macro, rates or risk desk asks a related question of a series it has not seen,
+including a volatility path. The scores below are forecast skill. They are not a
+trading result, and general forecasting performance is not evidence of investment alpha.
+
 ## Data
 
 See `DATA_CARD.md`. Two findings matter for anyone using the same corpus:

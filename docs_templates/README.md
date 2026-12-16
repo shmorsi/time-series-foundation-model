@@ -1,23 +1,55 @@
 # Probabilistic Time-Series Forecasting
 
-*TSFM — a foundation model built from scratch.*
+*What distribution should a desk put on the next window of a series it has not trained on, and does a standard volatility model beat a random walk?*
 
-**Research focus:** distributional forecasting, benchmark integrity and uncertainty quantification. General forecasting performance is not evidence of investment alpha.
+{{ if exists:results/analysis/headline.json }}
+**Headline result.** `patch_s2` ({{ results/runs/patch_s2/summary.json#params_total | M }} parameters), a decoder-only transformer written in plain PyTorch and chosen on the validation split, scores test CRPS {{ results/analysis/headline.json#comparisons.0.ratio | .3f }}× upstream AutoARIMA (95% CI [{{ results/analysis/headline.json#comparisons.0.ci95.0 | .3f }}, {{ results/analysis/headline.json#comparisons.0.ci95.1 | .3f }}], {{ results/analysis/headline.json#comparisons.0.verdict }}). That is the pre-registered primary comparison. Validation CRPS was {{ results/analysis/val_summary.json#models.patch_s2.crps_gmean | .3f }}× Seasonal Naive. One seed: the interval covers configurations, not training seeds, and the weights are not in this repository. The small CPU model that is committed is worse than AutoARIMA.
+{{ else }}
+**Headline result.** `patch_s2` ({{ results/runs/patch_s2/summary.json#params_total | M }} parameters) reaches CRPS {{ results/analysis/val_summary.json#models.patch_s2.crps_gmean | .3f }}× Seasonal Naive on the validation split ({{ results/analysis/val_summary.json#n_configs }} held-out configurations, one seed). Its test score is pending. The weights are not in this repository.
+{{ end }}
 
-**A time-series foundation model, written and pretrained from scratch.** A decoder-only transformer in plain PyTorch, pretrained on a pinned corpus and scored zero-shot on GIFT-Eval under a protocol tagged in git before the test split was opened.
+{{ if exists:results/analysis/headline.json }}
+**Economic and financial series.** GIFT-Eval includes the M4 configurations it labels Econ/Fin ({{ results/analysis/test_summary.json#models.patch_s2.by.domain.[Econ/Fin].n | int }} of them). On that slice `patch_s2` CRPS is {{ results/analysis/test_summary.json#models.patch_s2.by.domain.[Econ/Fin].crps | .3f }}× Seasonal Naive and MASE is {{ results/analysis/test_summary.json#models.patch_s2.by.domain.[Econ/Fin].mase | .3f }}× (AutoARIMA: CRPS {{ results/analysis/test_summary.json#models.[upstream:Auto_Arima].by.domain.[Econ/Fin].crps | .3f }}×, MASE {{ results/analysis/test_summary.json#models.[upstream:Auto_Arima].by.domain.[Econ/Fin].mase | .3f }}×). Lower is better. Domain splits are descriptive: the pre-registration does not call a domain better or worse. The headline is the average over all 97 configurations, not a separate macro result.
+{{ end }}
+
+**Realized volatility.** Daily realized volatility of BTCUSDT and ETHUSDT, 22-day forecasts, fixed in `PREREGISTRATION_VOL.md` before any score. HAR-RV's weighted quantile loss is {{ results/finance/summary.json#models.har.[both/all_test].wql_ratio_vs_ref | .3f }}× a random walk (95% CI [{{ results/finance/summary.json#models.har.[both/all_test].wql_ratio_ci95.0 | .3f }}, {{ results/finance/summary.json#models.har.[both/all_test].wql_ratio_ci95.1 | .3f }}], {{ results/finance/summary.json#models.har.[both/all_test].origins | int }} origins). The interval lies entirely below 1.
+
+{{ if exists:results/finance/tsfm_finetuned/run.json }}
+`patch_s2` was scored on the same study, zero-shot and after fine-tuning. The comparisons are in the volatility section below.
+{{ else }}
+Statistical forecast scores only; our model was not run on this study.
+{{ end }}
+
+**Why it matters.** An investor or a policymaker watching volatility or a macro series needs the interval around the next window, including when a point forecast is no better than a simple baseline. The headline is forecast skill on a public benchmark under a rule fixed in advance. General forecasting performance is not evidence of investment alpha. Whether a volatility forecast helps a long-only portfolio is tested separately, under its own pre-registration, in the [risk study of deep-portfolio-constructor](https://github.com/shmorsi/deep-portfolio-constructor#risk-study-does-a-forecasting-models-volatility-forecast-help-the-portfolio).
+
+**Skills shown.** Distributional forecasting (quantile loss, coverage, split-conformal intervals); a decoder-only transformer in plain PyTorch; tests fixed before the test split, plus a leakage audit of the pretraining corpus; realized-volatility modelling (HAR-RV against a random walk); a served forecast API. Relevant to quant research, AI roles in finance, risk, and macro forecasting.
 
 **[Case study](https://shmorsi.github.io/projects/tsfm.html)** · [Portfolio](https://shmorsi.github.io/) · [Research note](RESEARCH_NOTE.md) · [Model card](MODEL_CARD.md) · [Data card](DATA_CARD.md)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/shmorsi/tsfm-from-scratch/ci.yml?branch=main&label=ci&labelColor=000000&color=000000)](https://github.com/shmorsi/tsfm-from-scratch/actions/workflows/ci.yml)
+**Tests and CI.** [![CI](https://img.shields.io/github/actions/workflow/status/shmorsi/tsfm-from-scratch/ci.yml?branch=main&label=ci&labelColor=000000&color=000000)](https://github.com/shmorsi/tsfm-from-scratch/actions/workflows/ci.yml)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-000000?labelColor=000000)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-000000?labelColor=000000)](pyproject.toml)
 [![Open in Colab](https://img.shields.io/badge/colab-score%20patch__s2-000000?labelColor=000000&logo=googlecolab)](https://colab.research.google.com/github/shmorsi/tsfm-from-scratch/blob/main/notebooks/score_patch_s2_test.ipynb)
+
+GitHub Actions runs the unit tests, the type check, the formatter, a tiny train-and-score pipeline, a container smoke test of the forecast API, and `tsfm docs check`. A unit test fails if a generated document shows a number that is not in `results/`.
 
 {{ if exists:results/analysis/headline.json }}
 ![Pipeline from a pinned corpus through a leakage audit and a decoder-only transformer. The headline is chosen on the validation split. The test split has a stored verdict.](docs/figures/hero.svg)
 {{ else }}
 ![Pipeline from a pinned corpus through a leakage audit and a decoder-only transformer. The headline is chosen on the validation split. The test split is pending.](docs/figures/hero.svg)
 {{ end }}
+
+## Quick start
+
+Python 3.12 and [uv](https://docs.astral.sh/uv/). From a fresh clone:
+
+```bash
+uv sync --locked --extra cpu
+uv run pytest -m "not slow and not network and not data"
+uv run tsfm pipeline --config configs/tiny_cpu.yaml
+```
+
+`uv sync --locked` installs the pinned lockfile, including the CPU PyTorch build. The pipeline downloads a small pinned data subset (network required), then trains and scores a tiny model. It writes to a temporary directory, outside `results/`.
 
 ## Key results
 
@@ -49,18 +81,6 @@ Decoder-only, pre-norm, in plain PyTorch: RMSNorm, rotary positions, SwiGLU, a k
 ![Leakage audit of the public pretraining corpus: series flagged on the first pass, removed, then re-checked. The check finds exact and rescaled copies.](docs/figures/integrity.svg)
 
 The public pretraining corpus, described by its authors as non-leaking, contains copies of benchmark series, some inside the test windows. The audit finds exact and rescaled copies; `DATA_CARD.md` lists what was removed.
-
-## Quick start
-
-Python 3.12 and [uv](https://docs.astral.sh/uv/). From a fresh clone:
-
-```bash
-uv sync --locked --extra cpu
-uv run pytest -m "not slow and not network and not data"
-uv run tsfm pipeline --config configs/tiny_cpu.yaml
-```
-
-`uv sync --locked` installs the pinned lockfile, including the CPU PyTorch build. The pipeline downloads a small pinned data subset (network required), then trains and scores a tiny model. It writes to a temporary directory, outside `results/`.
 
 ## Serving
 
